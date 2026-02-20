@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Better Avenue Lawn & Landscape — Portland, Oregon</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2d5a27;
+    --green-mid: #4a7c42;
+    --green-light: #8ab87f;
+    --cream: #f5f0e8;
+    --dark: #1a1f18;
+    --text: #3a3f38;
+    --muted: #7a8278;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45, 90, 39, 0.1);
+    transition: padding 0.3s;
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--green);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  .logo span { display: block; font-style: italic; font-size: 0.8rem; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 300; }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a { text-decoration: none; color: var(--text); font-size: 0.85rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: var(--cream);
+    padding: 0.55rem 1.4rem; border-radius: 2rem;
+    font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--green-mid); transform: translateY(-1px); color: var(--cream) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 5rem;
+    animation: fadeUp 0.9s ease both;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--green-mid); margin-bottom: 1.5rem; font-weight: 500;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 2rem; height: 1px; background: var(--green-mid); }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: italic; color: var(--green); }
+  .hero-sub {
+    font-size: 1.05rem; line-height: 1.75; color: var(--muted);
+    max-width: 420px; margin-bottom: 2.5rem; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green); color: var(--cream);
+    padding: 0.8rem 2rem; border-radius: 3rem;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--green-mid); transform: translateY(-2px); }
+  .btn-ghost {
+    color: var(--green); font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; display: flex; align-items: center; gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+  .btn-ghost:hover { gap: 0.7rem; }
+  .hero-rating {
+    margin-top: 3rem; display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.4rem; background: white; border-radius: 1rem;
+    width: fit-content; box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .stars { color: #e8b84b; font-size: 1rem; letter-spacing: 0.05em; }
+  .rating-text { font-size: 0.82rem; color: var(--muted); line-height: 1.3; }
+  .rating-text strong { display: block; color: var(--dark); font-size: 0.95rem; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    animation: fadeIn 1.2s ease both;
+  }
+  .hero-img-grid {
+    display: grid; grid-template-rows: 1fr 1fr;
+    height: 100%; gap: 3px;
+  }
+  .hero-img-top, .hero-img-bottom {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 6s ease;
+  }
+  .hero-img-top:hover, .hero-img-bottom:hover { transform: scale(1.03); }
+  .hero-badge {
+    position: absolute; bottom: 2rem; left: -1.5rem;
+    background: var(--green); color: var(--cream);
+    padding: 1rem 1.5rem; border-radius: 0.75rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem; line-height: 1.1;
+    box-shadow: 0 8px 32px rgba(45,90,39,0.4);
+  }
+  .hero-badge small { display: block; font-family: 'DM Sans', sans-serif; font-size: 0.7rem; font-weight: 300; opacity: 0.8; }
+
+  /* ── MARQUEE ── */
+  .marquee-strip {
+    background: var(--green);
+    padding: 0.9rem 0; overflow: hidden;
+    display: flex;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem; animation: marquee 22s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-track span {
+    color: var(--cream); font-size: 0.78rem; letter-spacing: 0.12em;
+    text-transform: uppercase; font-weight: 400; flex-shrink: 0;
+  }
+  .marquee-dot { opacity: 0.4; }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding: 8rem 5rem; gap: 6rem; align-items: center;
+  }
+  .about-img-wrap { position: relative; }
+  .about-img {
+    width: 100%; height: 500px; object-fit: cover;
+    border-radius: 1rem; display: block;
+  }
+  .about-float {
+    position: absolute; top: -2rem; right: -2rem;
+    background: var(--cream); border: 1px solid rgba(45,90,39,0.15);
+    padding: 1.2rem 1.5rem; border-radius: 0.75rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; line-height: 1;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+  .about-float small { display: block; font-family: 'DM Sans', sans-serif; font-size: 0.68rem; font-weight: 400; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--green-mid); margin-bottom: 1rem; font-weight: 500;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before { content: ''; width: 1.5rem; height: 1px; background: var(--green-mid); }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.1; color: var(--dark); margin-bottom: 1.4rem;
+  }
+  h2 em { font-style: italic; color: var(--green); }
+  .body-text { font-size: 0.98rem; line-height: 1.8; color: var(--muted); font-weight: 300; margin-bottom: 1.2rem; }
+  .about-quote {
+    margin-top: 2rem; padding: 1.5rem;
+    border-left: 3px solid var(--green-light);
+    background: rgba(45,90,39,0.04);
+    border-radius: 0 0.5rem 0.5rem 0;
+    font-style: italic; font-size: 0.95rem; line-height: 1.7; color: var(--text);
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 7rem 5rem;
+    background: var(--dark);
+  }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; }
+  .services-header .section-label::before { background: var(--green-light); }
+  .services-header .section-label { color: var(--green-light); }
+  .services-header h2 { color: var(--cream); margin-bottom: 0; }
+  .services-header h2 em { color: var(--green-light); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    cursor: default;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .service-card:hover { background: rgba(255,255,255,0.08); }
+  .service-icon {
+    width: 3rem; height: 3rem; border-radius: 50%;
+    background: var(--green); display: flex; align-items: center;
+    justify-content: center; font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+  .service-card h3 {
+    font-family: 'DM Serif Display', serif;
+    color: var(--cream); font-size: 1.3rem; margin-bottom: 0.75rem;
+  }
+  .service-card p { font-size: 0.88rem; line-height: 1.7; color: rgba(245,240,232,0.5); font-weight: 300; }
+
+  /* ── GALLERY ── */
+  .gallery { padding: 7rem 5rem; }
+  .gallery-header { text-align: center; margin-bottom: 3.5rem; }
+  .gallery-header .section-label { justify-content: center; }
+  .gallery-header .section-label::before { display: none; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 280px 280px;
+    gap: 0.75rem;
+  }
+  .gimg { overflow: hidden; border-radius: 0.5rem; }
+  .gimg img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; }
+  .gimg:hover img { transform: scale(1.05); }
+  .gimg:nth-child(1) { grid-column: span 5; }
+  .gimg:nth-child(2) { grid-column: span 4; }
+  .gimg:nth-child(3) { grid-column: span 3; }
+  .gimg:nth-child(4) { grid-column: span 3; }
+  .gimg:nth-child(5) { grid-column: span 5; }
+  .gimg:nth-child(6) { grid-column: span 4; }
+
+  /* ── REVIEWS ── */
+  .reviews { padding: 7rem 5rem; background: white; }
+  .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .review-card {
+    padding: 2rem; border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 1rem; background: var(--cream);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .review-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .review-stars { color: #e8b84b; font-size: 0.85rem; margin-bottom: 1rem; }
+  .review-text { font-size: 0.9rem; line-height: 1.75; color: var(--text); margin-bottom: 1.2rem; font-weight: 300; }
+  .reviewer { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+
+  /* ── CTA ── */
+  .cta {
+    padding: 8rem 5rem;
+    background: var(--green);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute; right: -10rem; top: -10rem;
+    width: 40rem; height: 40rem; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .cta-label { color: var(--green-light); }
+  .cta-label::before { background: var(--green-light); }
+  .cta h2 { color: var(--cream); }
+  .cta h2 em { color: var(--green-light); }
+  .cta .body-text { color: rgba(245,240,232,0.7); }
+  .cta-right { display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    color: var(--cream); font-size: 1.05rem;
+  }
+  .contact-item .icon {
+    width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-item a { color: var(--cream); text-decoration: none; }
+  .contact-item a:hover { text-decoration: underline; }
+  .btn-light {
+    background: var(--cream); color: var(--green);
+    padding: 0.9rem 2.2rem; border-radius: 3rem;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    display: inline-block; width: fit-content; margin-top: 0.5rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-light:hover { background: white; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); padding: 3rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer .logo { color: var(--cream); }
+  footer .logo span { color: rgba(245,240,232,0.4); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { color: rgba(245,240,232,0.4); font-size: 0.8rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-copy { font-size: 0.78rem; color: rgba(245,240,232,0.3); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 5rem 2rem 3rem; }
+    .hero-right { height: 50vw; }
+    .hero-img-grid { grid-template-rows: 1fr; grid-template-columns: 1fr 1fr; }
+    .about { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+    .services { padding: 5rem 2rem; }
+    .services-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .services-grid { grid-template-columns: 1fr; gap: 1px; }
+    .gallery { padding: 5rem 2rem; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gimg { grid-column: span 1 !important; height: 200px; }
+    .reviews { padding: 5rem 2rem; }
+    .reviews-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .cta { grid-template-columns: 1fr; padding: 5rem 2rem; }
+    footer { flex-direction: column; align-items: flex-start; padding: 2.5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    Better Avenue
+    <span>Lawn &amp; Landscape · Portland, OR</span>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact" class="nav-cta">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Portland, Oregon · Est. 2010</div>
+    <h1>Your yard,<br><em>elevated.</em></h1>
+    <p class="hero-sub">Locally grown. Personally tended. 15 years of lawn care and landscape maintenance built on trust, communication, and genuine care for every yard we touch.</p>
+    <div class="hero-actions">
+      <a href="tel:9714094558" class="btn-primary">Call (971) 409-4558</a>
+      <a href="#services" class="btn-ghost">See our services →</a>
+    </div>
+    <div class="hero-rating">
+      <div>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="rating-text">
+        <strong>5.0 out of 5</strong>
+        23 Google Reviews
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <img class="hero-img-top" src="https://images.pexels.com/photos/1453499/pexels-photo-1453499.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Beautifully maintained lawn">
+      <img class="hero-img-bottom" src="https://images.pexels.com/photos/1005058/pexels-photo-1005058.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Clean garden pathway">
+    </div>
+    <div class="hero-badge">
+      15+
+      <small>Years experience</small>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Lawn Mowing</span><span class="marquee-dot">·</span>
+    <span>Edging &amp; Trimming</span><span class="marquee-dot">·</span>
+    <span>Landscape Maintenance</span><span class="marquee-dot">·</span>
+    <span>Seasonal Cleanup</span><span class="marquee-dot">·</span>
+    <span>Hedge Trimming</span><span class="marquee-dot">·</span>
+    <span>Fertilization</span><span class="marquee-dot">·</span>
+    <span>Weed Control</span><span class="marquee-dot">·</span>
+    <span>Serving Portland &amp; Surrounding Areas</span><span class="marquee-dot">·</span>
+    <span>Lawn Mowing</span><span class="marquee-dot">·</span>
+    <span>Edging &amp; Trimming</span><span class="marquee-dot">·</span>
+    <span>Landscape Maintenance</span><span class="marquee-dot">·</span>
+    <span>Seasonal Cleanup</span><span class="marquee-dot">·</span>
+    <span>Hedge Trimming</span><span class="marquee-dot">·</span>
+    <span>Fertilization</span><span class="marquee-dot">·</span>
+    <span>Weed Control</span><span class="marquee-dot">·</span>
+    <span>Serving Portland &amp; Surrounding Areas</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img-wrap reveal">
+    <img class="about-img" src="https://images.pexels.com/photos/589/garden-grass-lawn-green.jpg?auto=compress&cs=tinysrgb&w=800" alt="Freshly mowed lawn">
+    <div class="about-float">
+      🌿
+      <small>Born &amp; raised<br>Portland, OR</small>
+    </div>
+  </div>
+  <div class="reveal">
+    <div class="section-label">Our Story</div>
+    <h2>Not a big company.<br><em>That's the point.</em></h2>
+    <p class="body-text">I was born and raised in Portland. While studying business at the University of Oregon, I started my own small lawn care company in Eugene. When I moved back to Portland in 2010, I built a reliable lawn care route the right way — one relationship at a time.</p>
+    <p class="body-text">I'm not managing thousands of accounts. That means you get consistent, attentive service and someone who knows your yard — and your name.</p>
+    <div class="about-quote">
+      "I know all of my customers by name and believe nothing is more important than communication and customer service."
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2>Comprehensive care for<br><em>every season.</em></h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🌿</div>
+      <h3>Lawn Mowing</h3>
+      <p>Regular, reliable cuts that keep your lawn looking its best. Consistent scheduling you can count on, week after week.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">✂️</div>
+      <h3>Edging &amp; Trimming</h3>
+      <p>Clean, crisp lines along walkways, driveways, and beds. The detail work that separates a good lawn from a great one.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🌱</div>
+      <h3>Landscape Maintenance</h3>
+      <p>15 years of experience across all types of landscape maintenance — shrub care, beds, and everything in between.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🍂</div>
+      <h3>Seasonal Cleanup</h3>
+      <p>Spring and fall cleanups to prep your yard for what's ahead. Leaf removal, debris clearing, and bed refresh.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🌿</div>
+      <h3>Weed Control</h3>
+      <p>Keep unwanted growth in check. Regular weeding and treatment that protects the health and look of your landscape.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">💧</div>
+      <h3>Fertilization</h3>
+      <p>Proper nutrition for a lush, resilient lawn built for the Pacific Northwest climate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-label">Our Work</div>
+    <h2>The proof is in the <em>yard.</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gimg reveal">
+      <img src="https://images.pexels.com/photos/1453499/pexels-photo-1453499.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Lawn care">
+    </div>
+    <div class="gimg reveal">
+      <img src="https://images.pexels.com/photos/1005058/pexels-photo-1005058.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Garden path">
+    </div>
+    <div class="gimg reveal">
+      <img src="https://images.pexels.com/photos/1023953/pexels-photo-1023953.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Trimmed hedge">
+    </div>
+    <div class="gimg reveal">
+      <img src="https://images.pexels.com/photos/589/garden-grass-lawn-green.jpg?auto=compress&cs=tinysrgb&w=600" alt="Landscape maintenance">
+    </div>
+    <div class="gimg reveal">
+      <img src="https://images.pexels.com/photos/158028/bellingrath-gardens-alabama-landscape-scenic-158028.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Fresh cut grass">
+    </div>
+    <div class="gimg reveal">
+      <img src="https://images.pexels.com/photos/1407305/pexels-photo-1407305.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Garden design">
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header reveal">
+    <div>
+      <div class="section-label">Google Reviews</div>
+      <h2>What Portland<br><em>is saying.</em></h2>
+    </div>
+    <div style="text-align:right">
+      <div class="stars" style="font-size:1.5rem; color:#e8b84b;">★★★★★</div>
+      <div style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">5.0 · 23 reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Absolutely the best lawn service I've had in Portland. He knows our yard better than we do at this point, and always communicates when he's coming. Highly recommend."</p>
+      <div class="reviewer">Portland homeowner</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Finally a lawn service that actually shows up consistently and does quality work. Our yard has never looked better. Genuinely trustworthy."</p>
+      <div class="reviewer">NE Portland resident</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"After going through several lawn companies that were unreliable, it's refreshing to work with someone who treats you like a real person. Very responsive and great attention to detail."</p>
+      <div class="reviewer">SW Portland homeowner</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="reveal">
+    <div class="section-label cta-label">Ready to get started?</div>
+    <h2>Let's make your<br><em>yard shine.</em></h2>
+    <p class="body-text">Serving Portland and surrounding areas. Currently accepting new customers — let's build a long-term relationship that keeps your property looking its best year-round.</p>
+    <a href="tel:9714094558" class="btn-light">Call Now: (971) 409-4558</a>
+  </div>
+  <div class="cta-right reveal">
+    <div class="contact-item">
+      <div class="icon">📞</div>
+      <div><a href="tel:9714094558">(971) 409-4558</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="icon">📍</div>
+      <div>Portland, Oregon &amp; surrounding areas</div>
+    </div>
+    <div class="contact-item">
+      <div class="icon">🕐</div>
+      <div>Open today · Closes 9 PM</div>
+    </div>
+    <div class="contact-item">
+      <div class="icon">⭐</div>
+      <div>5.0 stars on Google · 23 reviews</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">
+    Better Avenue Lawn &amp; Landscape
+    <span>Portland, Oregon</span>
+  </div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Better Avenue Lawn &amp; Landscape</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger service cards
+  document.querySelectorAll('.service-card.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.08}s`;
+  });
+</script>
+</body>
+</html>
